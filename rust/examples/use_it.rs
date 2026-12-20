@@ -4,12 +4,12 @@ use wbs_leveler::M406L;
 use serde_json::json;
 
 fn main() {
-    let mut m = M406L::new();
-    m.set(json!({"target_lufs": -23.0, "rise_s": 3.0}).as_object().unwrap()).expect("a setting in its range");
-    let mut left: Vec<f32> = (0..960000).map(|i| 0.02 * (i as f32 * 0.1309).sin()).collect();
+    let mut leveler = M406L::new();
+    leveler.set(json!({"target_lufs": -23.0, "rise_s": 3.0}).as_object().unwrap()).expect("a setting in its range");
+    let mut left: Vec<f32> = (0..960000).map(|sample_index| 0.02 * (sample_index as f32 * 0.1309).sin()).collect();
     let mut right = left.clone();
-    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
-        m.process(48000, &mut [l, r]); // planar blocks, changed in place
+    for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        leveler.process(48000, &mut [left_block, right_block]); // planar blocks, changed in place
     }
-    println!("{}", m.meters());
+    println!("{}", leveler.meters());
 }
