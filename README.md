@@ -169,7 +169,7 @@ Insert id: `M406L`, in the list `MODULES` of [`wbs-inserts`](https://github.com/
 
 | Export | File | What it is |
 |---|---|---|
-| `m406l(id, labels, rackBreak)` | [web/M406L.ts](web/M406L.ts) | Makes an M406L face with id `id`; `labels` keeps the yellow labels (the bucket's store, kept in the statebase). |
+| `makeLevelerFace(id, labels, rackBreak)` | [web/M406L.ts](web/M406L.ts) | Makes an M406L face with id `id`; `labels` keeps the yellow labels (the bucket's store, kept in the statebase). |
 
 The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `target_lufs`, `max_gain_db`, `gate_lufs`, `rise_s`, `fall_s`, `insert`.
 
@@ -226,7 +226,7 @@ npm install && npx vite
 - **As a face**: the XTM mounts this repo as `Leveler.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/level-view.ts`):
 
   ```ts
-  import { m406l } from '../../Leveler.WBSps.ca/web/M406L';
+  import { makeLevelerFace } from '../../Leveler.WBSps.ca/web/M406L';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->

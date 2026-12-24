@@ -70,7 +70,7 @@ const gain = (meters: Record<string, unknown> | null) => {
  * Makes an M406L face with id `id`; `labels` keeps the yellow labels (the rack's store, kept in the statebase).
  * Why: the LEVEL rack puts ten in its second rack.
  */
-export function m406l(id: string, labels: TapeStore, rackBreak = false): InsertFace {
+export function makeLevelerFace(id: string, labels: TapeStore, rackBreak = false): InsertFace {
   return {
     id, label: 'LEVELER', groups: [], panel: PANEL, rackBreak,
     // The VU: how far the output is from TARGET (0 VU = on target); rests low with no programme.
