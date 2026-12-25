@@ -151,17 +151,17 @@ Crate [`wbs-leveler`](https://github.com/WardBeckSystems/M406L-Leveler.WBSps.ca/
 | Public item | What it does |
 |---|---|
 | `const TARGET_LUFS: (f32, f32) = (-24.0, -16.0)` | TARGET, LUFS: lowest and highest. |
-| `const MAX_GAIN_DB: (f32, f32) = (0.0, 15.0)` | MAX GAIN, dB: the most it lifts or cuts. |
-| `const RISE_S: (f32, f32) = (1.0, 30.0)` | RISE, s: how fast the gain goes up. |
-| `const FALL_S: (f32, f32) = (1.0, 30.0)` | FALL, s: how fast the gain comes down. |
+| `const MAXIMUM_GAIN_DECIBELS: (f32, f32) = (0.0, 15.0)` | `MAX GAIN`, decibels: the most it lifts or cuts. |
+| `const RISE_SECONDS: (f32, f32) = (1.0, 30.0)` | RISE, s: how fast the gain goes up. |
+| `const FALL_SECONDS: (f32, f32) = (1.0, 30.0)` | FALL, s: how fast the gain comes down. |
 | `const GATE_LUFS: (f32, f32) = (-70.0, -30.0)` | GATE, LUFS: quieter than this is a pause, and the gain holds. |
-| `fn lufs(ms: f64) -> f64` | Loudness in LUFS of a K-weighted mean square (BS.1770 eq. |
+| `fn lufs(mean_square: f64) -> f64` | Loudness in LUFS of a K-weighted mean square (BS.1770 equation 2). |
 | `struct M406L` | The M406L: its controls, the loudness measure, the gain and the meters. |
-| `fn new() -> M406L` (`M406L`) | In, TARGET −23 LUFS (EBU R 128), MAX GAIN 15 dB, RISE 3 s, FALL 3 s, GATE −50 LUFS. |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M406L`) | Levels `chans` in place (planar). |
-| `fn settings(&self) -> Value` (`M406L`) | The controls as JSON. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M406L`) | Changes the controls named in `c`, each checked; nothing changes when one is wrong. |
-| `fn meters(&self) -> Value` (`M406L`) | The meters: IN lamp, the gain (dB, + lifts), the input's short-term loudness, the output's (input + gain) and how far it is from TARGET (the face's VU: 0 = on … |
+| `fn new() -> M406L` (`M406L`) | In, TARGET −23 LUFS (EBU R 128), `MAX GAIN` 15 decibels, RISE 3 seconds, FALL 3 seconds, GATE −50 LUFS. |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M406L`) | Levels `channels` in place (planar). |
+| `fn settings(&self) -> Value` (`M406L`) | The controls as JSON (JavaScript Object Notation). |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M406L`) | Changes the controls named in `changes`, each checked; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`M406L`) | The meters: IN lamp, the gain (decibels, + lifts), the input's short-term loudness, the output's (input + gain) and how far it is from TARGET (the face's VU … |
 
 Insert id: `M406L`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `gain_db`, `in_lufs`, `out_lufs`, `off_target_lu`, `hold`.
 
@@ -194,14 +194,14 @@ use wbs_leveler::M406L;
 use serde_json::json;
 
 fn main() {
-    let mut m = M406L::new();
-    m.set(json!({"target_lufs": -23.0, "rise_s": 3.0}).as_object().unwrap()).expect("a setting in its range");
-    let mut left: Vec<f32> = (0..960000).map(|i| 0.02 * (i as f32 * 0.1309).sin()).collect();
+    let mut leveler = M406L::new();
+    leveler.set(json!({"target_lufs": -23.0, "rise_s": 3.0}).as_object().unwrap()).expect("a setting in its range");
+    let mut left: Vec<f32> = (0..960000).map(|sample_index| 0.02 * (sample_index as f32 * 0.1309).sin()).collect();
     let mut right = left.clone();
-    for (l, r) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
-        m.process(48000, &mut [l, r]); // planar blocks, changed in place
+    for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+        leveler.process(48000, &mut [left_block, right_block]); // planar blocks, changed in place
     }
-    println!("{}", m.meters());
+    println!("{}", leveler.meters());
 }
 ```
 
@@ -241,6 +241,14 @@ node tools/module-test.mjs Leveler.WBSps.ca
 ```
 <!-- /made:test -->
 
+## MIDI 2.0
+
+The M406L has no MIDI 2.0 device at this time. The MIDI module of the Tap does not make a device for the plugin
+`racks`. Use the API, or the other protocols in [Ins and outs](#ins-and-outs).
+The draft profile lists the `racks` parameters, but the Tap does not serve them on MIDI 2.0.
+
+The draft profile is in [midi/README.md](midi/README.md) and `midi/profile.json`. A tool writes these files: do not edit them.
+
 ## On a job
 
 Put one on each voice before its fader. The voices then come to the faders at the same loudness. The change is slow, so
@@ -253,6 +261,16 @@ put a compressor or a limiter after it for fast peaks. Set GATE just above the r
 3. The short-term loudness: the last 3 s of programme that passed the gate.
 4. The gain wanted is TARGET minus that, within ±MAX GAIN; the gain moves to it with RISE or FALL.
 5. The gain ramps sample by sample across each block, the same on every channel.
+
+## Install and deploy
+
+The Audio Tap contains this module. The module has no install step of its own.
+
+1. Install the Tap: [Linux steps](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap/blob/main/linux/README.md). Linux is the only build that is tested with system audio.
+2. Open <https://xtm.wbsps.ca>. With the `-site` download, you can open <http://localhost:8467/> with no network.
+
+To deploy a change, commit it in this repository. Then move the submodule pointer in the XTM and in the Tap.
+The plugin bundle and the crate are in [Reuse it](#reuse-it).
 
 ## Layout
 
