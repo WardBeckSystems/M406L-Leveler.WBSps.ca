@@ -30,3 +30,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m406l/pre_gain_db` | number |
 | `racks/m406l/rise_s` | number |
 | `racks/m406l/target_lufs` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
