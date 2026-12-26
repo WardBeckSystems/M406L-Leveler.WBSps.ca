@@ -27,12 +27,12 @@ Face, from the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.
 node tools/module-test.mjs Leveler.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on PROCESSING ▸
+It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on DYNAMICS ▸
 LEVEL (the M406Ls in bucket 2, nothing spilling out of a module), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap and open the XTM, PROCESSING ▸ LEVEL, bucket 2.
+Start the Audio Tap and open the XTM, DYNAMICS ▸ LEVEL, bucket 2.
 
 1. On an M406L pick a flow on the RECEIVER: a commentator, a caller. Its output is `<source>.Leveled`.
 2. Talk quietly, then loudly: the gain screen rides (+ lifts, − cuts); the VU settles at 0 (on TARGET) in seconds.

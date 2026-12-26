@@ -12,7 +12,7 @@ the faders start from the same place. In a pause it holds its gain, so it never 
 
 The M406 Compressor Limiter family, L for leveler. From the DSP Modules Audit of 2026-12-13 (2026|59), item 1.4
 ([XTM.WBSps.ca#119](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/119)); it stands in the XTM's LEVEL bucket
-(PROCESSING ▸ LEVEL, bucket 2).
+(DYNAMICS ▸ LEVEL, bucket 2).
 
 ## Front
 
