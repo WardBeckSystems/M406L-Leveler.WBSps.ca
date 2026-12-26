@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-26T13:34:50Z",
+   "fingerprint": "35008701d5828056bdcf559dc4a63c626697c253adb49730b21fb955aae680fa",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "d85c2b9a799e02de0e1f7301e1fd418f4808a831",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "5e52ce2ccd9a"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "skipped",
+   "why": "none listed",
+   "date": "2026-12-26T13:34:50Z",
+   "fingerprint": "35008701d5828056bdcf559dc4a63c626697c253adb49730b21fb955aae680fa",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "d85c2b9a799e02de0e1f7301e1fd418f4808a831",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "5e52ce2ccd9a"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "pass",
+   "why": "1 view(s) as stored",
+   "date": "2026-12-26T13:34:50Z",
+   "fingerprint": "35008701d5828056bdcf559dc4a63c626697c253adb49730b21fb955aae680fa",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "d85c2b9a799e02de0e1f7301e1fd418f4808a831",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "5e52ce2ccd9a"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "3 pages, 26 links, external skipped",
+   "date": "2026-12-26T13:34:50Z",
+   "fingerprint": "35008701d5828056bdcf559dc4a63c626697c253adb49730b21fb955aae680fa",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "d85c2b9a799e02de0e1f7301e1fd418f4808a831",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "5e52ce2ccd9a"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-26T13:34:50Z",
+   "fingerprint": "35008701d5828056bdcf559dc4a63c626697c253adb49730b21fb955aae680fa",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "d85c2b9a799e02de0e1f7301e1fd418f4808a831",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "5e52ce2ccd9a"
+  }
+ },
+ "sets": {
+  "5e52ce2ccd9a": [
+   "Leveler.WBSps.ca/.github/workflows/links.yml",
+   "Leveler.WBSps.ca/.github/workflows/test.yml",
+   "Leveler.WBSps.ca/.gitignore",
+   "Leveler.WBSps.ca/LICENSE",
+   "Leveler.WBSps.ca/NOTICE",
+   "Leveler.WBSps.ca/README.md",
+   "Leveler.WBSps.ca/TEST.md",
+   "Leveler.WBSps.ca/docs/bucket.png",
+   "Leveler.WBSps.ca/docs/front.png",
+   "Leveler.WBSps.ca/docs/pcb.png",
+   "Leveler.WBSps.ca/midi/README.md",
+   "Leveler.WBSps.ca/midi/profile.json",
+   "Leveler.WBSps.ca/module-interface.json",
+   "Leveler.WBSps.ca/module.json",
+   "Leveler.WBSps.ca/rust-toolchain.toml",
+   "Leveler.WBSps.ca/rust/Cargo.lock",
+   "Leveler.WBSps.ca/rust/Cargo.toml",
+   "Leveler.WBSps.ca/rust/examples/use_it.rs",
+   "Leveler.WBSps.ca/rust/src/lib.rs",
+   "Leveler.WBSps.ca/test/golden/level-2.json",
+   "Leveler.WBSps.ca/test/module-test.json",
+   "Leveler.WBSps.ca/test/run.mjs",
+   "Leveler.WBSps.ca/web/M406L.ts",
+   "Leveler.WBSps.ca/web/leveler.css"
+  ]
+ }
+}
