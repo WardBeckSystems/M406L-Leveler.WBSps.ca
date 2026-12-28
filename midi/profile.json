@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -112,6 +113,238 @@
           "max": -16.0,
           "step": 0.5,
           "unit": "LUFS"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M406L/input",
+          "label": "INPUT",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M406L/chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m406l/on"
+          ]
+        },
+        {
+          "name": "M406L/pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "parameters": [
+            "racks/m406l/pre_gain_db"
+          ]
+        },
+        {
+          "name": "M406L/drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m406l/pre_drive"
+          ]
+        },
+        {
+          "name": "M406L/in_switch",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m406l/insert"
+          ]
+        },
+        {
+          "name": "M406L/weighting",
+          "label": "K-WEIGHTING",
+          "role": "filter",
+          "parameters": []
+        },
+        {
+          "name": "M406L/sum",
+          "label": "CHANNEL SUM",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M406L/parts",
+          "label": "100 MS BLOCKS",
+          "role": "detector",
+          "parameters": []
+        },
+        {
+          "name": "M406L/gate",
+          "label": "PAUSE GATE",
+          "role": "detector",
+          "parameters": [
+            "racks/m406l/gate_lufs"
+          ]
+        },
+        {
+          "name": "M406L/short_term",
+          "label": "SHORT TERM",
+          "role": "detector",
+          "parameters": []
+        },
+        {
+          "name": "M406L/computer",
+          "label": "GAIN COMPUTER",
+          "role": "control",
+          "parameters": [
+            "racks/m406l/target_lufs",
+            "racks/m406l/max_gain_db"
+          ]
+        },
+        {
+          "name": "M406L/smoothing",
+          "label": "RISE / FALL",
+          "role": "control",
+          "parameters": [
+            "racks/m406l/rise_s",
+            "racks/m406l/fall_s"
+          ]
+        },
+        {
+          "name": "M406L/ramp",
+          "label": "GAIN RAMP",
+          "role": "control",
+          "parameters": []
+        },
+        {
+          "name": "M406L/gain",
+          "label": "LEVELER GAIN",
+          "role": "gain",
+          "parameters": []
+        },
+        {
+          "name": "M406L/meter",
+          "label": "LOUDNESS METERS",
+          "role": "meter",
+          "parameters": []
+        },
+        {
+          "name": "M406L/drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m406l/out_drive"
+          ]
+        },
+        {
+          "name": "M406L/trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m406l/out_db"
+          ]
+        },
+        {
+          "name": "M406L/output",
+          "label": "OUTPUT",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M406L/input",
+          "destination": "M406L/chain_on",
+          "control": false
+        },
+        {
+          "source": "M406L/chain_on",
+          "destination": "M406L/pre_gain",
+          "control": false
+        },
+        {
+          "source": "M406L/pre_gain",
+          "destination": "M406L/drive_in",
+          "control": false
+        },
+        {
+          "source": "M406L/drive_in",
+          "destination": "M406L/in_switch",
+          "control": false
+        },
+        {
+          "source": "M406L/in_switch",
+          "destination": "M406L/gain",
+          "control": false
+        },
+        {
+          "source": "M406L/in_switch",
+          "destination": "M406L/weighting",
+          "control": false
+        },
+        {
+          "source": "M406L/weighting",
+          "destination": "M406L/sum",
+          "control": false
+        },
+        {
+          "source": "M406L/sum",
+          "destination": "M406L/parts",
+          "control": false
+        },
+        {
+          "source": "M406L/parts",
+          "destination": "M406L/gate",
+          "control": false
+        },
+        {
+          "source": "M406L/gate",
+          "destination": "M406L/short_term",
+          "control": false
+        },
+        {
+          "source": "M406L/short_term",
+          "destination": "M406L/computer",
+          "control": true
+        },
+        {
+          "source": "M406L/short_term",
+          "destination": "M406L/meter",
+          "control": true
+        },
+        {
+          "source": "M406L/computer",
+          "destination": "M406L/smoothing",
+          "control": true
+        },
+        {
+          "source": "M406L/smoothing",
+          "destination": "M406L/ramp",
+          "control": true
+        },
+        {
+          "source": "M406L/ramp",
+          "destination": "M406L/gain",
+          "control": true
+        },
+        {
+          "source": "M406L/gate",
+          "destination": "M406L/smoothing",
+          "control": true
+        },
+        {
+          "source": "M406L/gain",
+          "destination": "M406L/drive_out",
+          "control": false
+        },
+        {
+          "source": "M406L/drive_out",
+          "destination": "M406L/trim_out",
+          "control": false
+        },
+        {
+          "source": "M406L/trim_out",
+          "destination": "M406L/output",
+          "control": false
+        },
+        {
+          "source": "M406L/chain_on",
+          "destination": "M406L/output",
+          "control": false
         }
       ]
     }

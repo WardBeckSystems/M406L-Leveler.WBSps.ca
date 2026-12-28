@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "devices": [
+    {
+      "device": "M406L",
+      "title": "Leveler",
+      "plugin": "racks",
+      "source": [
+        "rust/src/lib.rs"
+      ],
+      "blocks": [
+        {
+          "id": "input",
+          "label": "INPUT",
+          "role": "input",
+          "does": "Planar audio of the flow, processed in place"
+        },
+        {
+          "id": "chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "does": "Insert off in the chain: the whole insert is bypassed, pre and post stage included",
+          "parameters": [
+            "racks/m406l/on"
+          ]
+        },
+        {
+          "id": "pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "does": "Host pre stage (Ward-Beck-Plugin-Core): -20 to +40 dB",
+          "parameters": [
+            "racks/m406l/pre_gain_db"
+          ]
+        },
+        {
+          "id": "drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "does": "Soft clip tanh(k x) / tanh(k), k = drive % / 10; none at 0 %",
+          "parameters": [
+            "racks/m406l/pre_drive"
+          ]
+        },
+        {
+          "id": "in_switch",
+          "label": "IN",
+          "role": "switch",
+          "does": "IN out: straight through, the gain is kept",
+          "parameters": [
+            "racks/m406l/insert"
+          ]
+        },
+        {
+          "id": "weighting",
+          "label": "K-WEIGHTING",
+          "role": "filter",
+          "does": "BS.1770 high shelf (+4 dB, 1682 Hz) then high pass (38 Hz) on each channel"
+        },
+        {
+          "id": "sum",
+          "label": "CHANNEL SUM",
+          "role": "mixer",
+          "does": "Sum of squares; 6 channels: LFE left out, surrounds x 1.41"
+        },
+        {
+          "id": "parts",
+          "label": "100 MS BLOCKS",
+          "role": "detector",
+          "does": "Mean square of each 100 ms"
+        },
+        {
+          "id": "gate",
+          "label": "PAUSE GATE",
+          "role": "detector",
+          "does": "Momentary (last 400 ms) under GATE (-70 to -30 LUFS): block left out and gain holds",
+          "parameters": [
+            "racks/m406l/gate_lufs"
+          ]
+        },
+        {
+          "id": "short_term",
+          "label": "SHORT TERM",
+          "role": "detector",
+          "does": "Mean of the last 30 blocks that passed the gate (3 s)"
+        },
+        {
+          "id": "computer",
+          "label": "GAIN COMPUTER",
+          "role": "control",
+          "does": "TARGET (-24 to -16 LUFS) - loudness, within +/- MAX GAIN (0 to 15 dB)",
+          "parameters": [
+            "racks/m406l/target_lufs",
+            "racks/m406l/max_gain_db"
+          ]
+        },
+        {
+          "id": "smoothing",
+          "label": "RISE / FALL",
+          "role": "control",
+          "does": "One pole in dB, stepped each 100 ms: RISE up, FALL down (1 to 30 s)",
+          "parameters": [
+            "racks/m406l/rise_s",
+            "racks/m406l/fall_s"
+          ]
+        },
+        {
+          "id": "ramp",
+          "label": "GAIN RAMP",
+          "role": "control",
+          "does": "Linear gain ramped sample by sample over the next block"
+        },
+        {
+          "id": "gain",
+          "label": "LEVELER GAIN",
+          "role": "gain",
+          "does": "Feed-forward; same gain on every channel"
+        },
+        {
+          "id": "meter",
+          "label": "LOUDNESS METERS",
+          "role": "meter",
+          "does": "Gain, input and output short-term LUFS, off target, HOLD"
+        },
+        {
+          "id": "drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "does": "The same soft clip after the module",
+          "parameters": [
+            "racks/m406l/out_drive"
+          ]
+        },
+        {
+          "id": "trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "does": "Host post stage: -20 to +20 dB",
+          "parameters": [
+            "racks/m406l/out_db"
+          ]
+        },
+        {
+          "id": "output",
+          "label": "OUTPUT",
+          "role": "output",
+          "does": "The flow after the insert"
+        }
+      ],
+      "connections": [
+        [
+          "input",
+          "chain_on"
+        ],
+        [
+          "chain_on",
+          "pre_gain"
+        ],
+        [
+          "pre_gain",
+          "drive_in"
+        ],
+        [
+          "drive_in",
+          "in_switch"
+        ],
+        [
+          "in_switch",
+          "gain"
+        ],
+        [
+          "in_switch",
+          "weighting"
+        ],
+        [
+          "weighting",
+          "sum"
+        ],
+        [
+          "sum",
+          "parts"
+        ],
+        [
+          "parts",
+          "gate"
+        ],
+        [
+          "gate",
+          "short_term"
+        ],
+        [
+          "short_term",
+          "computer",
+          "control"
+        ],
+        [
+          "short_term",
+          "meter",
+          "control"
+        ],
+        [
+          "computer",
+          "smoothing",
+          "control"
+        ],
+        [
+          "smoothing",
+          "ramp",
+          "control"
+        ],
+        [
+          "ramp",
+          "gain",
+          "control"
+        ],
+        [
+          "gate",
+          "smoothing",
+          "control"
+        ],
+        [
+          "gain",
+          "drive_out"
+        ],
+        [
+          "drive_out",
+          "trim_out"
+        ],
+        [
+          "trim_out",
+          "output"
+        ],
+        [
+          "chain_on",
+          "output"
+        ]
+      ]
+    }
+  ]
+}

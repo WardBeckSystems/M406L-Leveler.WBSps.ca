@@ -1,5 +1,56 @@
 # M406L Leveler
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M406L Leveler
+
+```mermaid
+flowchart LR
+    M406L__input(["INPUT"])
+    M406L__chain_on{{"CHAIN ON"}}
+    M406L__pre_gain[/"PRE GAIN"\]
+    M406L__drive_in["DRIVE IN"]
+    M406L__in_switch{{"IN"}}
+    M406L__weighting["K-WEIGHTING"]
+    M406L__sum(("CHANNEL SUM"))
+    M406L__parts>"100 MS BLOCKS"]
+    M406L__gate>"PAUSE GATE"]
+    M406L__short_term>"SHORT TERM"]
+    M406L__computer[["GAIN COMPUTER"]]
+    M406L__smoothing[["RISE / FALL"]]
+    M406L__ramp[["GAIN RAMP"]]
+    M406L__gain[/"LEVELER GAIN"\]
+    M406L__meter>"LOUDNESS METERS"]
+    M406L__drive_out["DRIVE OUT"]
+    M406L__trim_out[/"OUTPUT TRIM"\]
+    M406L__output(["OUTPUT"])
+    M406L__input --> M406L__chain_on
+    M406L__chain_on --> M406L__pre_gain
+    M406L__pre_gain --> M406L__drive_in
+    M406L__drive_in --> M406L__in_switch
+    M406L__in_switch --> M406L__gain
+    M406L__in_switch --> M406L__weighting
+    M406L__weighting --> M406L__sum
+    M406L__sum --> M406L__parts
+    M406L__parts --> M406L__gate
+    M406L__gate --> M406L__short_term
+    M406L__short_term -.-> M406L__computer
+    M406L__short_term -.-> M406L__meter
+    M406L__computer -.-> M406L__smoothing
+    M406L__smoothing -.-> M406L__ramp
+    M406L__ramp -.-> M406L__gain
+    M406L__gate -.-> M406L__smoothing
+    M406L__gain --> M406L__drive_out
+    M406L__drive_out --> M406L__trim_out
+    M406L__trim_out --> M406L__output
+    M406L__chain_on --> M406L__output
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
