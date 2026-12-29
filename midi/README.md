@@ -32,3 +32,5 @@ Blocks and connections: [BLOCKS.md](../BLOCKS.md).
 | `racks/m406l/pre_gain_db` | number |
 | `racks/m406l/rise_s` | number |
 | `racks/m406l/target_lufs` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
