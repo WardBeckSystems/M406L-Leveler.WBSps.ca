@@ -30,12 +30,40 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mNl-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNl-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNl-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m406l/fall_s",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 30.0,
@@ -44,6 +72,7 @@
         },
         {
           "path": "racks/m406l/gate_lufs",
+          "group": "parameter",
           "kind": "number",
           "min": -70.0,
           "max": -30.0,
@@ -52,10 +81,12 @@
         },
         {
           "path": "racks/m406l/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406l/max_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 15.0,
@@ -64,10 +95,12 @@
         },
         {
           "path": "racks/m406l/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m406l/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -76,6 +109,7 @@
         },
         {
           "path": "racks/m406l/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -84,6 +118,7 @@
         },
         {
           "path": "racks/m406l/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -92,6 +127,7 @@
         },
         {
           "path": "racks/m406l/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -100,6 +136,7 @@
         },
         {
           "path": "racks/m406l/rise_s",
+          "group": "parameter",
           "kind": "number",
           "min": 1.0,
           "max": 30.0,
@@ -108,6 +145,7 @@
         },
         {
           "path": "racks/m406l/target_lufs",
+          "group": "parameter",
           "kind": "number",
           "min": -24.0,
           "max": -16.0,
