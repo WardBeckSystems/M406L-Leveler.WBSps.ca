@@ -72,7 +72,7 @@ const gain = (meters: Record<string, unknown> | null) => {
  */
 export function makeLevelerFace(id: string, labels: TapeStore, rackBreak = false): InsertFace {
   return {
-    id, label: 'LEVELER', groups: [], panel: PANEL, rackBreak,
+    id, signalType: 'dynamics', label: 'LEVELER', groups: [], panel: PANEL, rackBreak,
     // The VU: how far the output is from TARGET (0 VU = on target); rests low with no programme.
     meters: (live) => (live ? { ...live.meters, vu: typeof live.meters.off_target_lu === 'number' ? live.meters.off_target_lu : -30 } : {}),
     html: (settings: Record<string, Setting>) => ({
