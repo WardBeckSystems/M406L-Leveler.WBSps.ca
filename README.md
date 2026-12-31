@@ -65,6 +65,71 @@ The M406 Compressor Limiter family, L for leveler. From the DSP Modules Audit of
 ([XTM.WBSps.ca#119](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/119)); it stands in the XTM's LEVEL bucket
 (DYNAMICS ▸ LEVEL, bucket 2).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M406L Leveler
+
+#### What it is for
+
+The M406L brings a programme slowly to one loudness. Use it when speakers, films or stations follow each other at different levels. It works as a slow hand on a fader.
+
+#### How it works
+
+The Audio Tap runs the M406L as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Leveled at the end; the source flow does not change. The module measures the loudness in LUFS (loudness units, full scale) over the last 3 s. It turns the gain slowly until the loudness is at TARGET. In a pause below GATE, the gain holds, so noise does not come up.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Leveled, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Name strip** | The strip names the module. Click it to write 8 letters. |
+| 3 | **Target screen** | Shows the target in LUFS. |
+| 4 | **Gain screen** | Shows the gain that the module gives now. It shows HLD while the gain holds in a pause. |
+| 5 | **TARGET** | Sets the loudness that you want, from −24 to −16 LUFS. It starts at −23 LUFS. |
+| 6 | **MAX ±dB** | Sets the most that the module turns up or down, from 0 to 15 dB. It starts at 15 dB. |
+| 7 | **GATE LUFS** | Sets the loudness below which the gain holds, from −70 to −30 LUFS. It starts at −50 LUFS. |
+| 8 | **RISE** | Sets how slowly the gain goes up, from 1 to 30 s. It starts at 3 s. |
+| 9 | **FALL** | Sets how slowly the gain goes down, from 1 to 30 s. It starts at 3 s. |
+| 10 | **VU meter** | Shows how far the output is from the target. At 0 VU it is on target. |
+| 11 | **HOLD** | The amber lamp lights in a pause, while the gain holds. |
+| 12 | **IN lamp** | The red lamp lights while the module is in. |
+| 13 | **LEV** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through and the gain is kept. |
+
+#### How to bring a programme to one loudness
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push LEV until the IN lamp lights.
+3. Turn TARGET to the loudness of your station.
+4. Play the programme for some seconds.
+5. Look that the needle goes to 0 VU.
+
+**Result:** The needle stays near 0 VU, and the gain screen shows the correction.
+
+#### How to keep the noise down in the pauses
+
+1. Let the programme pause with only the room noise.
+2. Turn GATE LUFS up until HOLD lights.
+3. Play the programme and look that HOLD goes out.
+
+**Result:** The gain holds in the pauses, and the room noise does not come up.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The needle stays below 0 VU. | The programme needs more gain than MAX ±dB permits. | Turn MAX ±dB up, or give the source more level. |
+| HOLD stays lit while the programme plays. | The programme is below GATE LUFS. | Turn GATE LUFS down. |
+| A loud start stays loud for some seconds. | The leveler is slow by design. | Turn FALL down, and put an M466L after the module for the peaks. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- In a 5.1 flow, the LFE (low-frequency effects) channel does not count in the measurement.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

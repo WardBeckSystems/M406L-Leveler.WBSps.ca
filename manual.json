@@ -1,0 +1,150 @@
+{
+  "modules": [
+    {
+      "model": "M406L",
+      "name": "Leveler",
+      "purpose": "The M406L brings a programme slowly to one loudness. Use it when speakers, films or stations follow each other at different levels. It works as a slow hand on a fader.",
+      "works": "The Audio Tap runs the M406L as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Leveled at the end; the source flow does not change. The module measures the loudness in LUFS (loudness units, full scale) over the last 3 s. It turns the gain slowly until the loudness is at TARGET. In a pause below GATE, the gain holds, so noise does not come up.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Leveled, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Name strip",
+          "does": "The strip names the module. Click it to write 8 letters.",
+          "match": [
+            ".lv-label"
+          ]
+        },
+        {
+          "name": "Target screen",
+          "does": "Shows the target in LUFS.",
+          "match": [
+            ".lv-dm:not([data-ir-screen])"
+          ]
+        },
+        {
+          "name": "Gain screen",
+          "does": "Shows the gain that the module gives now. It shows HLD while the gain holds in a pause.",
+          "match": [
+            "[data-ir-screen=\"gain\"]"
+          ]
+        },
+        {
+          "name": "TARGET",
+          "does": "Sets the loudness that you want, from −24 to −16 LUFS. It starts at −23 LUFS.",
+          "match": [
+            "target_lufs"
+          ]
+        },
+        {
+          "name": "MAX ±dB",
+          "does": "Sets the most that the module turns up or down, from 0 to 15 dB. It starts at 15 dB.",
+          "match": [
+            "max_gain_db"
+          ]
+        },
+        {
+          "name": "GATE LUFS",
+          "does": "Sets the loudness below which the gain holds, from −70 to −30 LUFS. It starts at −50 LUFS.",
+          "match": [
+            "gate_lufs"
+          ]
+        },
+        {
+          "name": "RISE",
+          "does": "Sets how slowly the gain goes up, from 1 to 30 s. It starts at 3 s.",
+          "match": [
+            "rise_s"
+          ]
+        },
+        {
+          "name": "FALL",
+          "does": "Sets how slowly the gain goes down, from 1 to 30 s. It starts at 3 s.",
+          "match": [
+            "fall_s"
+          ]
+        },
+        {
+          "name": "VU meter",
+          "does": "Shows how far the output is from the target. At 0 VU it is on target.",
+          "match": [
+            ".ir-vu",
+            ".ir-vusq",
+            ".ir-vu-lamp"
+          ]
+        },
+        {
+          "name": "HOLD",
+          "does": "The amber lamp lights in a pause, while the gain holds.",
+          "match": [
+            "[data-ir-lamp=\"hold\"]"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "LEV",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through and the gain is kept.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "bring a programme to one loudness",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push LEV until the IN lamp lights.",
+            "Turn TARGET to the loudness of your station.",
+            "Play the programme for some seconds.",
+            "Look that the needle goes to 0 VU."
+          ],
+          "result": "The needle stays near 0 VU, and the gain screen shows the correction."
+        },
+        {
+          "title": "keep the noise down in the pauses",
+          "steps": [
+            "Let the programme pause with only the room noise.",
+            "Turn GATE LUFS up until HOLD lights.",
+            "Play the programme and look that HOLD goes out."
+          ],
+          "result": "The gain holds in the pauses, and the room noise does not come up."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The needle stays below 0 VU.",
+          "cause": "The programme needs more gain than MAX ±dB permits.",
+          "remedy": "Turn MAX ±dB up, or give the source more level."
+        },
+        {
+          "sign": "HOLD stays lit while the programme plays.",
+          "cause": "The programme is below GATE LUFS.",
+          "remedy": "Turn GATE LUFS down."
+        },
+        {
+          "sign": "A loud start stays loud for some seconds.",
+          "cause": "The leveler is slow by design.",
+          "remedy": "Turn FALL down, and put an M466L after the module for the peaks."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "In a 5.1 flow, the LFE (low-frequency effects) channel does not count in the measurement."
+      ]
+    }
+  ]
+}
